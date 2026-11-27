@@ -1,0 +1,1208 @@
+{
+  "seed": 26001,
+  "representation": {
+    "source": "CNN-Fair (Clean) from Q2(a) [results/checkpoints/q2_cnn_clean.pt]",
+    "dim": 96,
+    "preprocessing": "StandardScaler fitted strictly on fixed 10,000-sample stratified Q4 train subset",
+    "q4_train_subset_file": "data/splits/q4_svm_subset_seed26001.json",
+    "n_train": 10000,
+    "n_val": 5000,
+    "n_test": 10000
+  },
+  "q4a_svm_sweep": {
+    "sweep_table": [
+      {
+        "kernel": "linear",
+        "C": 0.01,
+        "train_acc": 1.0,
+        "val_acc": 0.8114,
+        "train_val_gap": 0.1886,
+        "n_support_vectors": 870,
+        "sv_fraction": 0.087,
+        "fit_time_sec": 2.28
+      },
+      {
+        "kernel": "linear",
+        "C": 0.1,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 592,
+        "sv_fraction": 0.0592,
+        "fit_time_sec": 1.73
+      },
+      {
+        "kernel": "linear",
+        "C": 1.0,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 592,
+        "sv_fraction": 0.0592,
+        "fit_time_sec": 1.75
+      },
+      {
+        "kernel": "linear",
+        "C": 10.0,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 592,
+        "sv_fraction": 0.0592,
+        "fit_time_sec": 2.05
+      },
+      {
+        "kernel": "linear",
+        "C": 100.0,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 592,
+        "sv_fraction": 0.0592,
+        "fit_time_sec": 1.63
+      },
+      {
+        "kernel": "rbf",
+        "C": 0.01,
+        "train_acc": 1.0,
+        "val_acc": 0.8116,
+        "train_val_gap": 0.1884,
+        "n_support_vectors": 6343,
+        "sv_fraction": 0.6343,
+        "fit_time_sec": 86.79
+      },
+      {
+        "kernel": "rbf",
+        "C": 0.1,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 2363,
+        "sv_fraction": 0.2363,
+        "fit_time_sec": 25.72
+      },
+      {
+        "kernel": "rbf",
+        "C": 1.0,
+        "train_acc": 1.0,
+        "val_acc": 0.8114,
+        "train_val_gap": 0.1886,
+        "n_support_vectors": 1060,
+        "sv_fraction": 0.106,
+        "fit_time_sec": 12.79
+      },
+      {
+        "kernel": "rbf",
+        "C": 10.0,
+        "train_acc": 1.0,
+        "val_acc": 0.8122,
+        "train_val_gap": 0.1878,
+        "n_support_vectors": 1011,
+        "sv_fraction": 0.1011,
+        "fit_time_sec": 11.65
+      },
+      {
+        "kernel": "rbf",
+        "C": 100.0,
+        "train_acc": 1.0,
+        "val_acc": 0.8122,
+        "train_val_gap": 0.1878,
+        "n_support_vectors": 1011,
+        "sv_fraction": 0.1011,
+        "fit_time_sec": 10.91
+      },
+      {
+        "kernel": "poly",
+        "C": 0.01,
+        "train_acc": 0.9472,
+        "val_acc": 0.7192,
+        "train_val_gap": 0.228,
+        "n_support_vectors": 6245,
+        "sv_fraction": 0.6245,
+        "fit_time_sec": 40.74
+      },
+      {
+        "kernel": "poly",
+        "C": 0.1,
+        "train_acc": 0.9994,
+        "val_acc": 0.7918,
+        "train_val_gap": 0.2076,
+        "n_support_vectors": 2550,
+        "sv_fraction": 0.255,
+        "fit_time_sec": 17.13
+      },
+      {
+        "kernel": "poly",
+        "C": 1.0,
+        "train_acc": 1.0,
+        "val_acc": 0.8054,
+        "train_val_gap": 0.1946,
+        "n_support_vectors": 832,
+        "sv_fraction": 0.0832,
+        "fit_time_sec": 5.46
+      },
+      {
+        "kernel": "poly",
+        "C": 10.0,
+        "train_acc": 1.0,
+        "val_acc": 0.811,
+        "train_val_gap": 0.189,
+        "n_support_vectors": 376,
+        "sv_fraction": 0.0376,
+        "fit_time_sec": 2.35
+      },
+      {
+        "kernel": "poly",
+        "C": 100.0,
+        "train_acc": 1.0,
+        "val_acc": 0.8104,
+        "train_val_gap": 0.1896,
+        "n_support_vectors": 338,
+        "sv_fraction": 0.0338,
+        "fit_time_sec": 1.97
+      }
+    ],
+    "selected_by_val": {
+      "kernel": "rbf",
+      "C": 10.0,
+      "train_acc": 1.0,
+      "val_acc": 0.8122,
+      "train_val_gap": 0.1878,
+      "n_support_vectors": 1011,
+      "sv_fraction": 0.1011,
+      "fit_time_sec": 11.65
+    },
+    "test_accuracy": 0.8025,
+    "test_per_class": {
+      "airplane": {
+        "precision": 0.79359,
+        "recall": 0.842,
+        "f1": 0.81708,
+        "correct": 842,
+        "total": 1000
+      },
+      "automobile": {
+        "precision": 0.90462,
+        "recall": 0.901,
+        "f1": 0.90281,
+        "correct": 901,
+        "total": 1000
+      },
+      "bird": {
+        "precision": 0.73571,
+        "recall": 0.721,
+        "f1": 0.72828,
+        "correct": 721,
+        "total": 1000
+      },
+      "cat": {
+        "precision": 0.62802,
+        "recall": 0.623,
+        "f1": 0.6255,
+        "correct": 623,
+        "total": 1000
+      },
+      "deer": {
+        "precision": 0.77477,
+        "recall": 0.774,
+        "f1": 0.77439,
+        "correct": 774,
+        "total": 1000
+      },
+      "dog": {
+        "precision": 0.72358,
+        "recall": 0.712,
+        "f1": 0.71774,
+        "correct": 712,
+        "total": 1000
+      },
+      "frog": {
+        "precision": 0.85858,
+        "recall": 0.856,
+        "f1": 0.85729,
+        "correct": 856,
+        "total": 1000
+      },
+      "horse": {
+        "precision": 0.8254,
+        "recall": 0.832,
+        "f1": 0.82869,
+        "correct": 832,
+        "total": 1000
+      },
+      "ship": {
+        "precision": 0.90574,
+        "recall": 0.884,
+        "f1": 0.89474,
+        "correct": 884,
+        "total": 1000
+      },
+      "truck": {
+        "precision": 0.87388,
+        "recall": 0.88,
+        "f1": 0.87693,
+        "correct": 880,
+        "total": 1000
+      }
+    },
+    "test_confusion_matrix": [
+      [
+        842,
+        11,
+        31,
+        15,
+        16,
+        8,
+        5,
+        13,
+        38,
+        21
+      ],
+      [
+        11,
+        901,
+        3,
+        4,
+        3,
+        4,
+        2,
+        7,
+        12,
+        53
+      ],
+      [
+        57,
+        3,
+        721,
+        52,
+        57,
+        39,
+        41,
+        24,
+        4,
+        2
+      ],
+      [
+        32,
+        6,
+        59,
+        623,
+        43,
+        136,
+        45,
+        35,
+        9,
+        12
+      ],
+      [
+        16,
+        3,
+        52,
+        55,
+        774,
+        25,
+        25,
+        46,
+        3,
+        1
+      ],
+      [
+        14,
+        1,
+        36,
+        143,
+        35,
+        712,
+        14,
+        31,
+        2,
+        12
+      ],
+      [
+        5,
+        2,
+        37,
+        43,
+        21,
+        19,
+        856,
+        8,
+        6,
+        3
+      ],
+      [
+        12,
+        3,
+        25,
+        40,
+        42,
+        41,
+        1,
+        832,
+        1,
+        3
+      ],
+      [
+        51,
+        17,
+        7,
+        9,
+        4,
+        0,
+        5,
+        3,
+        884,
+        20
+      ],
+      [
+        21,
+        49,
+        9,
+        8,
+        4,
+        0,
+        3,
+        9,
+        17,
+        880
+      ]
+    ]
+  },
+  "q4b_difficult_pairs": [
+    {
+      "rank": 1,
+      "class_i_id": 3,
+      "class_j_id": 5,
+      "class_i": "cat",
+      "class_j": "dog",
+      "test_i_as_j": 136,
+      "test_j_as_i": 143,
+      "total_mutual_test_errors": 279,
+      "centroid_distance_96d": 10.1671,
+      "all45_pairs_mean_centroid_distance": 11.8215,
+      "sv_fraction_class_i": 0.13,
+      "sv_fraction_class_j": 0.089,
+      "mean_abs_margin_correct_test": 1.3252,
+      "mean_abs_margin_mutual_error_test": 0.7677,
+      "training_support_vectors_i": [
+        {
+          "q4_train_local_idx": 9281,
+          "true_class": "cat",
+          "ovo_decision_score": 0.9996
+        },
+        {
+          "q4_train_local_idx": 3672,
+          "true_class": "cat",
+          "ovo_decision_score": 0.9996
+        },
+        {
+          "q4_train_local_idx": 3352,
+          "true_class": "cat",
+          "ovo_decision_score": 0.9996
+        },
+        {
+          "q4_train_local_idx": 5766,
+          "true_class": "cat",
+          "ovo_decision_score": 0.9997
+        }
+      ],
+      "training_support_vectors_j": [
+        {
+          "q4_train_local_idx": 5971,
+          "true_class": "dog",
+          "ovo_decision_score": -0.9996
+        },
+        {
+          "q4_train_local_idx": 4799,
+          "true_class": "dog",
+          "ovo_decision_score": -0.9996
+        },
+        {
+          "q4_train_local_idx": 9893,
+          "true_class": "dog",
+          "ovo_decision_score": -0.9996
+        },
+        {
+          "q4_train_local_idx": 4592,
+          "true_class": "dog",
+          "ovo_decision_score": -0.9997
+        }
+      ],
+      "near_boundary_test_examples": [
+        {
+          "test_idx": 5040,
+          "true_class": "cat",
+          "pred_class": "ship",
+          "is_error": true,
+          "ovo_decision_score": -0.0003
+        },
+        {
+          "test_idx": 3194,
+          "true_class": "cat",
+          "pred_class": "dog",
+          "is_error": true,
+          "ovo_decision_score": -0.0004
+        },
+        {
+          "test_idx": 8548,
+          "true_class": "cat",
+          "pred_class": "frog",
+          "is_error": true,
+          "ovo_decision_score": -0.0007
+        },
+        {
+          "test_idx": 9551,
+          "true_class": "dog",
+          "pred_class": "deer",
+          "is_error": true,
+          "ovo_decision_score": 0.0016
+        },
+        {
+          "test_idx": 5849,
+          "true_class": "dog",
+          "pred_class": "dog",
+          "is_error": false,
+          "ovo_decision_score": -0.0019
+        },
+        {
+          "test_idx": 5752,
+          "true_class": "cat",
+          "pred_class": "dog",
+          "is_error": true,
+          "ovo_decision_score": -0.0028
+        }
+      ],
+      "visual_key_prefix": "pair1_cat_dog"
+    },
+    {
+      "rank": 2,
+      "class_i_id": 2,
+      "class_j_id": 3,
+      "class_i": "bird",
+      "class_j": "cat",
+      "test_i_as_j": 52,
+      "test_j_as_i": 59,
+      "total_mutual_test_errors": 111,
+      "centroid_distance_96d": 11.18,
+      "all45_pairs_mean_centroid_distance": 11.8215,
+      "sv_fraction_class_i": 0.102,
+      "sv_fraction_class_j": 0.13,
+      "mean_abs_margin_correct_test": 1.4054,
+      "mean_abs_margin_mutual_error_test": 0.7262,
+      "training_support_vectors_i": [
+        {
+          "q4_train_local_idx": 2102,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9994
+        },
+        {
+          "q4_train_local_idx": 8780,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9995
+        },
+        {
+          "q4_train_local_idx": 8006,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9997
+        },
+        {
+          "q4_train_local_idx": 4346,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9997
+        }
+      ],
+      "training_support_vectors_j": [
+        {
+          "q4_train_local_idx": 1630,
+          "true_class": "cat",
+          "ovo_decision_score": -0.9996
+        },
+        {
+          "q4_train_local_idx": 6694,
+          "true_class": "cat",
+          "ovo_decision_score": -0.9997
+        },
+        {
+          "q4_train_local_idx": 2850,
+          "true_class": "cat",
+          "ovo_decision_score": -0.9997
+        },
+        {
+          "q4_train_local_idx": 4957,
+          "true_class": "cat",
+          "ovo_decision_score": -0.9998
+        }
+      ],
+      "near_boundary_test_examples": [
+        {
+          "test_idx": 8650,
+          "true_class": "bird",
+          "pred_class": "dog",
+          "is_error": true,
+          "ovo_decision_score": 0.0009
+        },
+        {
+          "test_idx": 607,
+          "true_class": "cat",
+          "pred_class": "airplane",
+          "is_error": true,
+          "ovo_decision_score": -0.0032
+        },
+        {
+          "test_idx": 4754,
+          "true_class": "cat",
+          "pred_class": "airplane",
+          "is_error": true,
+          "ovo_decision_score": 0.0049
+        },
+        {
+          "test_idx": 6726,
+          "true_class": "cat",
+          "pred_class": "cat",
+          "is_error": false,
+          "ovo_decision_score": -0.0052
+        },
+        {
+          "test_idx": 3596,
+          "true_class": "bird",
+          "pred_class": "deer",
+          "is_error": true,
+          "ovo_decision_score": -0.0057
+        },
+        {
+          "test_idx": 332,
+          "true_class": "cat",
+          "pred_class": "frog",
+          "is_error": true,
+          "ovo_decision_score": -0.0071
+        }
+      ],
+      "visual_key_prefix": "pair2_bird_cat"
+    },
+    {
+      "rank": 3,
+      "class_i_id": 2,
+      "class_j_id": 4,
+      "class_i": "bird",
+      "class_j": "deer",
+      "test_i_as_j": 57,
+      "test_j_as_i": 52,
+      "total_mutual_test_errors": 109,
+      "centroid_distance_96d": 10.8938,
+      "all45_pairs_mean_centroid_distance": 11.8215,
+      "sv_fraction_class_i": 0.102,
+      "sv_fraction_class_j": 0.101,
+      "mean_abs_margin_correct_test": 1.4439,
+      "mean_abs_margin_mutual_error_test": 0.7109,
+      "training_support_vectors_i": [
+        {
+          "q4_train_local_idx": 2452,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9996
+        },
+        {
+          "q4_train_local_idx": 7219,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9996
+        },
+        {
+          "q4_train_local_idx": 5461,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9997
+        },
+        {
+          "q4_train_local_idx": 9494,
+          "true_class": "bird",
+          "ovo_decision_score": 0.9997
+        }
+      ],
+      "training_support_vectors_j": [
+        {
+          "q4_train_local_idx": 7883,
+          "true_class": "deer",
+          "ovo_decision_score": -0.9995
+        },
+        {
+          "q4_train_local_idx": 2840,
+          "true_class": "deer",
+          "ovo_decision_score": -0.9996
+        },
+        {
+          "q4_train_local_idx": 6350,
+          "true_class": "deer",
+          "ovo_decision_score": -0.9997
+        },
+        {
+          "q4_train_local_idx": 4122,
+          "true_class": "deer",
+          "ovo_decision_score": -0.9997
+        }
+      ],
+      "near_boundary_test_examples": [
+        {
+          "test_idx": 6367,
+          "true_class": "deer",
+          "pred_class": "bird",
+          "is_error": true,
+          "ovo_decision_score": 0.0043
+        },
+        {
+          "test_idx": 6024,
+          "true_class": "bird",
+          "pred_class": "bird",
+          "is_error": false,
+          "ovo_decision_score": 0.006
+        },
+        {
+          "test_idx": 2719,
+          "true_class": "deer",
+          "pred_class": "cat",
+          "is_error": true,
+          "ovo_decision_score": -0.0116
+        },
+        {
+          "test_idx": 7081,
+          "true_class": "deer",
+          "pred_class": "dog",
+          "is_error": true,
+          "ovo_decision_score": -0.012
+        },
+        {
+          "test_idx": 3851,
+          "true_class": "deer",
+          "pred_class": "dog",
+          "is_error": true,
+          "ovo_decision_score": 0.0128
+        },
+        {
+          "test_idx": 3681,
+          "true_class": "bird",
+          "pred_class": "deer",
+          "is_error": true,
+          "ovo_decision_score": -0.0129
+        }
+      ],
+      "visual_key_prefix": "pair3_bird_deer"
+    }
+  ],
+  "q4c_clustering": {
+    "selection_criterion": "Unsupervised validation Silhouette Score (zero labels used in fitting or selection)",
+    "sweep_table": [
+      {
+        "method": "kmeans",
+        "K": 6,
+        "val_silhouette": 0.18665,
+        "val_calinski_harabasz": 624.46,
+        "val_davies_bouldin": 1.7345
+      },
+      {
+        "method": "kmeans",
+        "K": 8,
+        "val_silhouette": 0.22795,
+        "val_calinski_harabasz": 685.1,
+        "val_davies_bouldin": 1.5031
+      },
+      {
+        "method": "kmeans",
+        "K": 10,
+        "val_silhouette": 0.24507,
+        "val_calinski_harabasz": 708.87,
+        "val_davies_bouldin": 1.3864
+      },
+      {
+        "method": "kmeans",
+        "K": 12,
+        "val_silhouette": 0.22306,
+        "val_calinski_harabasz": 626.64,
+        "val_davies_bouldin": 1.5332
+      },
+      {
+        "method": "kmeans",
+        "K": 14,
+        "val_silhouette": 0.18299,
+        "val_calinski_harabasz": 561.47,
+        "val_davies_bouldin": 1.6779
+      },
+      {
+        "method": "spherical_kmeans",
+        "K": 6,
+        "val_silhouette": 0.32303,
+        "val_calinski_harabasz": 652.97,
+        "val_davies_bouldin": 1.716
+      },
+      {
+        "method": "spherical_kmeans",
+        "K": 8,
+        "val_silhouette": 0.37671,
+        "val_calinski_harabasz": 677.03,
+        "val_davies_bouldin": 1.5168
+      },
+      {
+        "method": "spherical_kmeans",
+        "K": 10,
+        "val_silhouette": 0.41978,
+        "val_calinski_harabasz": 701.78,
+        "val_davies_bouldin": 1.3945
+      },
+      {
+        "method": "spherical_kmeans",
+        "K": 12,
+        "val_silhouette": 0.36904,
+        "val_calinski_harabasz": 592.95,
+        "val_davies_bouldin": 1.9997
+      },
+      {
+        "method": "spherical_kmeans",
+        "K": 14,
+        "val_silhouette": 0.30925,
+        "val_calinski_harabasz": 519.25,
+        "val_davies_bouldin": 2.3284
+      },
+      {
+        "method": "gmm_diag",
+        "K": 6,
+        "val_silhouette": 0.16597,
+        "val_calinski_harabasz": 569.66,
+        "val_davies_bouldin": 1.8064
+      },
+      {
+        "method": "gmm_diag",
+        "K": 8,
+        "val_silhouette": 0.21919,
+        "val_calinski_harabasz": 658.12,
+        "val_davies_bouldin": 1.5654
+      },
+      {
+        "method": "gmm_diag",
+        "K": 10,
+        "val_silhouette": 0.24051,
+        "val_calinski_harabasz": 699.12,
+        "val_davies_bouldin": 1.4151
+      },
+      {
+        "method": "gmm_diag",
+        "K": 12,
+        "val_silhouette": 0.198,
+        "val_calinski_harabasz": 595.05,
+        "val_davies_bouldin": 1.8419
+      },
+      {
+        "method": "gmm_diag",
+        "K": 14,
+        "val_silhouette": 0.15397,
+        "val_calinski_harabasz": 519.99,
+        "val_davies_bouldin": 2.1841
+      }
+    ],
+    "selected_by_val": {
+      "method": "spherical_kmeans",
+      "K": 10,
+      "val_silhouette": 0.41978,
+      "val_calinski_harabasz": 701.78,
+      "val_davies_bouldin": 1.3945
+    },
+    "test_ari": 0.62259,
+    "test_nmi": 0.63786,
+    "test_silhouette": 0.41742,
+    "test_contingency_table": [
+      [
+        44,
+        10,
+        8,
+        9,
+        4,
+        3,
+        6,
+        1,
+        886,
+        22
+      ],
+      [
+        19,
+        5,
+        58,
+        45,
+        790,
+        39,
+        20,
+        41,
+        4,
+        4
+      ],
+      [
+        14,
+        8,
+        21,
+        35,
+        46,
+        29,
+        8,
+        826,
+        3,
+        11
+      ],
+      [
+        833,
+        10,
+        58,
+        28,
+        14,
+        15,
+        7,
+        10,
+        44,
+        19
+      ],
+      [
+        31,
+        3,
+        714,
+        60,
+        45,
+        35,
+        30,
+        26,
+        9,
+        10
+      ],
+      [
+        9,
+        5,
+        46,
+        145,
+        24,
+        729,
+        20,
+        45,
+        0,
+        4
+      ],
+      [
+        4,
+        2,
+        44,
+        58,
+        30,
+        17,
+        866,
+        3,
+        6,
+        4
+      ],
+      [
+        13,
+        3,
+        44,
+        600,
+        44,
+        121,
+        37,
+        40,
+        7,
+        5
+      ],
+      [
+        23,
+        52,
+        4,
+        12,
+        1,
+        10,
+        3,
+        5,
+        18,
+        875
+      ],
+      [
+        10,
+        902,
+        3,
+        8,
+        2,
+        2,
+        3,
+        3,
+        23,
+        46
+      ]
+    ],
+    "cluster_summary": [
+      {
+        "cluster_id": 0,
+        "size": 993,
+        "dominant_class": "ship",
+        "dominant_count": 886,
+        "purity": 0.8922
+      },
+      {
+        "cluster_id": 1,
+        "size": 1025,
+        "dominant_class": "deer",
+        "dominant_count": 790,
+        "purity": 0.7707
+      },
+      {
+        "cluster_id": 2,
+        "size": 1001,
+        "dominant_class": "horse",
+        "dominant_count": 826,
+        "purity": 0.8252
+      },
+      {
+        "cluster_id": 3,
+        "size": 1038,
+        "dominant_class": "airplane",
+        "dominant_count": 833,
+        "purity": 0.8025
+      },
+      {
+        "cluster_id": 4,
+        "size": 963,
+        "dominant_class": "bird",
+        "dominant_count": 714,
+        "purity": 0.7414
+      },
+      {
+        "cluster_id": 5,
+        "size": 1027,
+        "dominant_class": "dog",
+        "dominant_count": 729,
+        "purity": 0.7098
+      },
+      {
+        "cluster_id": 6,
+        "size": 1034,
+        "dominant_class": "frog",
+        "dominant_count": 866,
+        "purity": 0.8375
+      },
+      {
+        "cluster_id": 7,
+        "size": 914,
+        "dominant_class": "cat",
+        "dominant_count": 600,
+        "purity": 0.6565
+      },
+      {
+        "cluster_id": 8,
+        "size": 1003,
+        "dominant_class": "truck",
+        "dominant_count": 875,
+        "purity": 0.8724
+      },
+      {
+        "cluster_id": 9,
+        "size": 1002,
+        "dominant_class": "automobile",
+        "dominant_count": 902,
+        "purity": 0.9002
+      }
+    ],
+    "per_class_svm_vs_clustering": [
+      {
+        "class": "airplane",
+        "svm_f1": 0.8171,
+        "svm_recall": 0.842,
+        "dominant_cluster": 3,
+        "dominant_cluster_share_of_class": 0.833,
+        "dominant_cluster_purity_for_class": 0.8025,
+        "second_cluster": 0,
+        "second_cluster_share_of_class": 0.044,
+        "normalized_cluster_entropy": 0.3414,
+        "svm_minus_cluster_purity": 0.0146,
+        "svm_minus_cluster_recall": 0.009
+      },
+      {
+        "class": "automobile",
+        "svm_f1": 0.9028,
+        "svm_recall": 0.901,
+        "dominant_cluster": 9,
+        "dominant_cluster_share_of_class": 0.902,
+        "dominant_cluster_purity_for_class": 0.9002,
+        "second_cluster": 8,
+        "second_cluster_share_of_class": 0.052,
+        "normalized_cluster_entropy": 0.2075,
+        "svm_minus_cluster_purity": 0.0026,
+        "svm_minus_cluster_recall": -0.001
+      },
+      {
+        "class": "bird",
+        "svm_f1": 0.7283,
+        "svm_recall": 0.721,
+        "dominant_cluster": 4,
+        "dominant_cluster_share_of_class": 0.714,
+        "dominant_cluster_purity_for_class": 0.7414,
+        "second_cluster": 3,
+        "second_cluster_share_of_class": 0.058,
+        "normalized_cluster_entropy": 0.498,
+        "svm_minus_cluster_purity": -0.0132,
+        "svm_minus_cluster_recall": 0.007
+      },
+      {
+        "class": "cat",
+        "svm_f1": 0.6255,
+        "svm_recall": 0.623,
+        "dominant_cluster": 7,
+        "dominant_cluster_share_of_class": 0.6,
+        "dominant_cluster_purity_for_class": 0.6565,
+        "second_cluster": 5,
+        "second_cluster_share_of_class": 0.145,
+        "normalized_cluster_entropy": 0.613,
+        "svm_minus_cluster_purity": -0.031,
+        "svm_minus_cluster_recall": 0.023
+      },
+      {
+        "class": "deer",
+        "svm_f1": 0.7744,
+        "svm_recall": 0.774,
+        "dominant_cluster": 1,
+        "dominant_cluster_share_of_class": 0.79,
+        "dominant_cluster_purity_for_class": 0.7707,
+        "second_cluster": 2,
+        "second_cluster_share_of_class": 0.046,
+        "normalized_cluster_entropy": 0.3912,
+        "svm_minus_cluster_purity": 0.0037,
+        "svm_minus_cluster_recall": -0.016
+      },
+      {
+        "class": "dog",
+        "svm_f1": 0.7177,
+        "svm_recall": 0.712,
+        "dominant_cluster": 5,
+        "dominant_cluster_share_of_class": 0.729,
+        "dominant_cluster_purity_for_class": 0.7098,
+        "second_cluster": 7,
+        "second_cluster_share_of_class": 0.121,
+        "normalized_cluster_entropy": 0.452,
+        "svm_minus_cluster_purity": 0.0079,
+        "svm_minus_cluster_recall": -0.017
+      },
+      {
+        "class": "frog",
+        "svm_f1": 0.8573,
+        "svm_recall": 0.856,
+        "dominant_cluster": 6,
+        "dominant_cluster_share_of_class": 0.866,
+        "dominant_cluster_purity_for_class": 0.8375,
+        "second_cluster": 7,
+        "second_cluster_share_of_class": 0.037,
+        "normalized_cluster_entropy": 0.2811,
+        "svm_minus_cluster_purity": 0.0198,
+        "svm_minus_cluster_recall": -0.01
+      },
+      {
+        "class": "horse",
+        "svm_f1": 0.8287,
+        "svm_recall": 0.832,
+        "dominant_cluster": 2,
+        "dominant_cluster_share_of_class": 0.826,
+        "dominant_cluster_purity_for_class": 0.8252,
+        "second_cluster": 5,
+        "second_cluster_share_of_class": 0.045,
+        "normalized_cluster_entropy": 0.3328,
+        "svm_minus_cluster_purity": 0.0035,
+        "svm_minus_cluster_recall": 0.006
+      },
+      {
+        "class": "ship",
+        "svm_f1": 0.8947,
+        "svm_recall": 0.884,
+        "dominant_cluster": 0,
+        "dominant_cluster_share_of_class": 0.886,
+        "dominant_cluster_purity_for_class": 0.8922,
+        "second_cluster": 3,
+        "second_cluster_share_of_class": 0.044,
+        "normalized_cluster_entropy": 0.2393,
+        "svm_minus_cluster_purity": 0.0025,
+        "svm_minus_cluster_recall": -0.002
+      },
+      {
+        "class": "truck",
+        "svm_f1": 0.8769,
+        "svm_recall": 0.88,
+        "dominant_cluster": 8,
+        "dominant_cluster_share_of_class": 0.875,
+        "dominant_cluster_purity_for_class": 0.8724,
+        "second_cluster": 9,
+        "second_cluster_share_of_class": 0.046,
+        "normalized_cluster_entropy": 0.2633,
+        "svm_minus_cluster_purity": 0.0045,
+        "svm_minus_cluster_recall": 0.005
+      }
+    ],
+    "top_pairwise_disagreements": [
+      {
+        "class_i": "cat",
+        "class_j": "dog",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.1847,
+        "svm_mutual_errors": 279,
+        "svm_pairwise_separation": 0.8605,
+        "disagreement_score": 0.0452
+      },
+      {
+        "class_i": "automobile",
+        "class_j": "truck",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0876,
+        "svm_mutual_errors": 102,
+        "svm_pairwise_separation": 0.949,
+        "disagreement_score": 0.0366
+      },
+      {
+        "class_i": "cat",
+        "class_j": "frog",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0786,
+        "svm_mutual_errors": 88,
+        "svm_pairwise_separation": 0.956,
+        "disagreement_score": 0.0346
+      },
+      {
+        "class_i": "airplane",
+        "class_j": "ship",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0768,
+        "svm_mutual_errors": 89,
+        "svm_pairwise_separation": 0.9555,
+        "disagreement_score": 0.0323
+      },
+      {
+        "class_i": "bird",
+        "class_j": "dog",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0684,
+        "svm_mutual_errors": 75,
+        "svm_pairwise_separation": 0.9625,
+        "disagreement_score": 0.0309
+      },
+      {
+        "class_i": "deer",
+        "class_j": "horse",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0746,
+        "svm_mutual_errors": 88,
+        "svm_pairwise_separation": 0.956,
+        "disagreement_score": 0.0306
+      },
+      {
+        "class_i": "bird",
+        "class_j": "deer",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0841,
+        "svm_mutual_errors": 109,
+        "svm_pairwise_separation": 0.9455,
+        "disagreement_score": 0.0296
+      },
+      {
+        "class_i": "airplane",
+        "class_j": "bird",
+        "same_dominant_cluster": false,
+        "co_clustering_probability": 0.0735,
+        "svm_mutual_errors": 88,
+        "svm_pairwise_separation": 0.956,
+        "disagreement_score": 0.0295
+      }
+    ]
+  }
+}

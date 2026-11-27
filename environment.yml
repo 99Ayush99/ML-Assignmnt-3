@@ -1,0 +1,16 @@
+name: ml-assignment3-cifar10
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - torch==2.2.2
+      - torchvision==0.17.2
+      - numpy==1.26.4
+      - scipy==1.14.1
+      - scikit-learn==1.6.1
+      - matplotlib==3.9.4
+      - pillow==13.0.0
+      - pypdf==7.1.1

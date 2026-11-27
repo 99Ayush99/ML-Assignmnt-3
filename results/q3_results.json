@@ -1,0 +1,634 @@
+{
+  "seed": 26001,
+  "q3a_bottleneck_sweep": {
+    "models": {
+      "ae_32": {
+        "bottleneck_channels": 2,
+        "latent_dim": 32,
+        "compression_ratio": 96.0,
+        "parameters": {
+          "total": 147005,
+          "trainable": 147005
+        },
+        "best_epoch": 15,
+        "best_val_mse": 0.013907,
+        "best_val_psnr": 18.568,
+        "train_time_sec": 755.85,
+        "history": {
+          "epoch": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "train_mse": [
+            0.025593,
+            0.016229,
+            0.014974,
+            0.014588,
+            0.014321,
+            0.0142,
+            0.014101,
+            0.013997,
+            0.013906,
+            0.013855,
+            0.013783,
+            0.013722,
+            0.013703,
+            0.013681,
+            0.013663
+          ],
+          "val_mse": [
+            0.01706,
+            0.015765,
+            0.015097,
+            0.014668,
+            0.014937,
+            0.014629,
+            0.014327,
+            0.014399,
+            0.014067,
+            0.014105,
+            0.014033,
+            0.013952,
+            0.013946,
+            0.01391,
+            0.013907
+          ],
+          "val_psnr": [
+            17.68,
+            18.023,
+            18.211,
+            18.336,
+            18.257,
+            18.348,
+            18.439,
+            18.417,
+            18.518,
+            18.506,
+            18.528,
+            18.553,
+            18.555,
+            18.567,
+            18.568
+          ]
+        },
+        "checkpoint": "results/checkpoints/q3_ae_32.pt",
+        "test_mse": 0.013638,
+        "test_psnr": 18.653
+      },
+      "ae_128": {
+        "bottleneck_channels": 8,
+        "latent_dim": 128,
+        "compression_ratio": 24.0,
+        "parameters": {
+          "total": 148163,
+          "trainable": 148163
+        },
+        "best_epoch": 15,
+        "best_val_mse": 0.0055,
+        "best_val_psnr": 22.596,
+        "train_time_sec": 813.26,
+        "history": {
+          "epoch": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "train_mse": [
+            0.016047,
+            0.007342,
+            0.006314,
+            0.006017,
+            0.005893,
+            0.005802,
+            0.005751,
+            0.005654,
+            0.005588,
+            0.005558,
+            0.005534,
+            0.005503,
+            0.005496,
+            0.005465,
+            0.005462
+          ],
+          "val_mse": [
+            0.008834,
+            0.007103,
+            0.006426,
+            0.005969,
+            0.006447,
+            0.005775,
+            0.00581,
+            0.005775,
+            0.005702,
+            0.005653,
+            0.005599,
+            0.005545,
+            0.005509,
+            0.005515,
+            0.0055
+          ],
+          "val_psnr": [
+            20.538,
+            21.486,
+            21.921,
+            22.241,
+            21.907,
+            22.385,
+            22.358,
+            22.384,
+            22.44,
+            22.477,
+            22.519,
+            22.561,
+            22.589,
+            22.584,
+            22.596
+          ]
+        },
+        "checkpoint": "results/checkpoints/q3_ae_128.pt",
+        "test_mse": 0.005392,
+        "test_psnr": 22.683
+      },
+      "ae_512": {
+        "bottleneck_channels": 32,
+        "latent_dim": 512,
+        "compression_ratio": 6.0,
+        "parameters": {
+          "total": 152795,
+          "trainable": 152795
+        },
+        "best_epoch": 15,
+        "best_val_mse": 0.002659,
+        "best_val_psnr": 25.753,
+        "train_time_sec": 476.36,
+        "history": {
+          "epoch": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "train_mse": [
+            0.017078,
+            0.00669,
+            0.005168,
+            0.004167,
+            0.003825,
+            0.003538,
+            0.003335,
+            0.003242,
+            0.003082,
+            0.002928,
+            0.00284,
+            0.002761,
+            0.002712,
+            0.002697,
+            0.002667
+          ],
+          "val_mse": [
+            0.008526,
+            0.006065,
+            0.004785,
+            0.004412,
+            0.003679,
+            0.003935,
+            0.003569,
+            0.003203,
+            0.003074,
+            0.002952,
+            0.002758,
+            0.002754,
+            0.002683,
+            0.002682,
+            0.002659
+          ],
+          "val_psnr": [
+            20.693,
+            22.171,
+            23.201,
+            23.554,
+            24.343,
+            24.051,
+            24.475,
+            24.945,
+            25.123,
+            25.298,
+            25.594,
+            25.6,
+            25.714,
+            25.716,
+            25.753
+          ]
+        },
+        "checkpoint": "results/checkpoints/q3_ae_512.pt",
+        "test_mse": 0.002597,
+        "test_psnr": 25.856
+      }
+    },
+    "selected_by_val_mse": "ae_512",
+    "selected_test_mse": 0.002597,
+    "selected_test_psnr": 25.856
+  },
+  "q3b_denoising": {
+    "corruption": {
+      "type": "Additive i.i.d. Gaussian noise clipped to [0, 1]",
+      "sigma": 0.15,
+      "protocol": "Fresh Gaussian noise sampled online per training batch; deterministic fixed realizations on val and test (seed=26001+101 / +202); zero class labels used."
+    },
+    "dae_model": {
+      "bottleneck_channels": 32,
+      "latent_dim": 512,
+      "compression_ratio": 6.0,
+      "parameters": {
+        "total": 152795,
+        "trainable": 152795
+      },
+      "best_epoch": 15,
+      "best_val_mse": 0.004185,
+      "best_val_psnr": 23.783,
+      "train_time_sec": 429.12,
+      "history": {
+        "epoch": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "train_mse": [
+          0.01827,
+          0.007726,
+          0.006239,
+          0.005469,
+          0.005135,
+          0.004963,
+          0.00471,
+          0.004588,
+          0.004452,
+          0.004362,
+          0.004348,
+          0.004258,
+          0.004236,
+          0.00421,
+          0.004182
+        ],
+        "val_mse": [
+          0.010257,
+          0.006801,
+          0.00588,
+          0.005366,
+          0.005071,
+          0.004875,
+          0.005024,
+          0.004556,
+          0.004433,
+          0.004363,
+          0.004291,
+          0.004396,
+          0.004235,
+          0.004193,
+          0.004185
+        ],
+        "val_psnr": [
+          19.89,
+          21.674,
+          22.306,
+          22.704,
+          22.949,
+          23.121,
+          22.989,
+          23.415,
+          23.533,
+          23.602,
+          23.675,
+          23.57,
+          23.732,
+          23.775,
+          23.783
+        ]
+      },
+      "checkpoint": "results/checkpoints/q3_dae_512.pt"
+    },
+    "fixed_classifier_reused": "CNN-Fair (Clean) from Q2(a) [results/checkpoints/q2_cnn_clean.pt]",
+    "clean_ae_baseline_reused": "ae_512 from Q3(a)",
+    "test_reconstruction_comparison": {
+      "corrupted_input_mse": 0.01992,
+      "corrupted_input_psnr": 17.007,
+      "clean_ae_on_corrupted_mse": 0.004975,
+      "clean_ae_on_corrupted_psnr": 23.032,
+      "dae_on_corrupted_mse": 0.004116,
+      "dae_on_corrupted_psnr": 23.855
+    },
+    "test_classification_comparison": {
+      "clean_images_reference": {
+        "accuracy": 0.8051,
+        "loss": 0.87125,
+        "ece": 0.12374,
+        "mean_confidence_all": 0.92884,
+        "mean_confidence_incorrect": 0.79801,
+        "per_class_accuracy": {
+          "airplane": 0.844,
+          "automobile": 0.901,
+          "bird": 0.715,
+          "cat": 0.621,
+          "deer": 0.787,
+          "dog": 0.716,
+          "frog": 0.865,
+          "horse": 0.831,
+          "ship": 0.89,
+          "truck": 0.881
+        }
+      },
+      "corrupted_images": {
+        "accuracy": 0.242,
+        "loss": 4.13185,
+        "ece": 0.48548,
+        "mean_confidence_all": 0.72748,
+        "mean_confidence_incorrect": 0.71004,
+        "per_class_accuracy": {
+          "airplane": 0.02,
+          "automobile": 0.303,
+          "bird": 0.376,
+          "cat": 0.035,
+          "deer": 0.233,
+          "dog": 0.2,
+          "frog": 0.767,
+          "horse": 0.004,
+          "ship": 0.232,
+          "truck": 0.25
+        }
+      },
+      "clean_ae_reconstructions": {
+        "accuracy": 0.4741,
+        "loss": 3.02257,
+        "ece": 0.37936,
+        "mean_confidence_all": 0.85346,
+        "mean_confidence_incorrect": 0.81243,
+        "per_class_accuracy": {
+          "airplane": 0.524,
+          "automobile": 0.409,
+          "bird": 0.277,
+          "cat": 0.422,
+          "deer": 0.512,
+          "dog": 0.776,
+          "frog": 0.258,
+          "horse": 0.468,
+          "ship": 0.609,
+          "truck": 0.486
+        }
+      },
+      "dae_reconstructions": {
+        "accuracy": 0.4941,
+        "loss": 2.78341,
+        "ece": 0.35574,
+        "mean_confidence_all": 0.84984,
+        "mean_confidence_incorrect": 0.80173,
+        "per_class_accuracy": {
+          "airplane": 0.555,
+          "automobile": 0.388,
+          "bird": 0.347,
+          "cat": 0.624,
+          "deer": 0.506,
+          "dog": 0.66,
+          "frog": 0.133,
+          "horse": 0.486,
+          "ship": 0.77,
+          "truck": 0.472
+        }
+      }
+    }
+  },
+  "q3c_representation_vs_reconstruction": {
+    "probe_protocol": "Frozen encoder features -> StandardScaler (train only) -> L2 LogisticRegression (C selected on val only)",
+    "probes": {
+      "ae_32": {
+        "latent_dim": 32,
+        "selected_C": 0.1,
+        "val_acc": 0.3182,
+        "test_acc": 0.3249,
+        "c_sweep": [
+          {
+            "C": 0.001,
+            "train_acc": 0.31873,
+            "val_acc": 0.3176
+          },
+          {
+            "C": 0.01,
+            "train_acc": 0.32149,
+            "val_acc": 0.318
+          },
+          {
+            "C": 0.1,
+            "train_acc": 0.32189,
+            "val_acc": 0.3182
+          },
+          {
+            "C": 1.0,
+            "train_acc": 0.32207,
+            "val_acc": 0.318
+          },
+          {
+            "C": 10.0,
+            "train_acc": 0.32198,
+            "val_acc": 0.3182
+          }
+        ],
+        "test_recon_mse": 0.013638,
+        "test_recon_psnr": 18.653,
+        "model_label": "Clean AE (d=32)"
+      },
+      "ae_128": {
+        "latent_dim": 128,
+        "selected_C": 10.0,
+        "val_acc": 0.4166,
+        "test_acc": 0.4023,
+        "c_sweep": [
+          {
+            "C": 0.001,
+            "train_acc": 0.40547,
+            "val_acc": 0.4038
+          },
+          {
+            "C": 0.01,
+            "train_acc": 0.41442,
+            "val_acc": 0.4164
+          },
+          {
+            "C": 0.1,
+            "train_acc": 0.41336,
+            "val_acc": 0.4162
+          },
+          {
+            "C": 1.0,
+            "train_acc": 0.41329,
+            "val_acc": 0.4158
+          },
+          {
+            "C": 10.0,
+            "train_acc": 0.41338,
+            "val_acc": 0.4166
+          }
+        ],
+        "test_recon_mse": 0.005392,
+        "test_recon_psnr": 22.683,
+        "model_label": "Clean AE (d=128)"
+      },
+      "ae_512": {
+        "latent_dim": 512,
+        "selected_C": 0.01,
+        "val_acc": 0.462,
+        "test_acc": 0.4687,
+        "c_sweep": [
+          {
+            "C": 0.001,
+            "train_acc": 0.47584,
+            "val_acc": 0.4564
+          },
+          {
+            "C": 0.01,
+            "train_acc": 0.49673,
+            "val_acc": 0.462
+          },
+          {
+            "C": 0.1,
+            "train_acc": 0.49844,
+            "val_acc": 0.4612
+          },
+          {
+            "C": 1.0,
+            "train_acc": 0.49867,
+            "val_acc": 0.4608
+          },
+          {
+            "C": 10.0,
+            "train_acc": 0.49851,
+            "val_acc": 0.46
+          }
+        ],
+        "test_recon_mse": 0.002597,
+        "test_recon_psnr": 25.856,
+        "model_label": "Clean AE (d=512)"
+      },
+      "dae_512_clean_input": {
+        "latent_dim": 512,
+        "selected_C": 0.1,
+        "val_acc": 0.471,
+        "test_acc": 0.4698,
+        "c_sweep": [
+          {
+            "C": 0.001,
+            "train_acc": 0.47456,
+            "val_acc": 0.4558
+          },
+          {
+            "C": 0.01,
+            "train_acc": 0.49511,
+            "val_acc": 0.4704
+          },
+          {
+            "C": 0.1,
+            "train_acc": 0.49924,
+            "val_acc": 0.471
+          },
+          {
+            "C": 1.0,
+            "train_acc": 0.49909,
+            "val_acc": 0.4698
+          },
+          {
+            "C": 10.0,
+            "train_acc": 0.49916,
+            "val_acc": 0.4706
+          }
+        ],
+        "test_recon_mse": 0.003256,
+        "test_recon_psnr": 24.873,
+        "test_denoise_mse": 0.004116,
+        "test_denoise_psnr": 23.855,
+        "model_label": "Denoising AE (d=512, clean input)"
+      },
+      "dae_512_noisy_input": {
+        "latent_dim": 512,
+        "selected_C": 0.1,
+        "val_acc": 0.4632,
+        "test_acc": 0.4609,
+        "c_sweep": [
+          {
+            "C": 0.001,
+            "train_acc": 0.46856,
+            "val_acc": 0.45
+          },
+          {
+            "C": 0.01,
+            "train_acc": 0.48758,
+            "val_acc": 0.4608
+          },
+          {
+            "C": 0.1,
+            "train_acc": 0.49009,
+            "val_acc": 0.4632
+          },
+          {
+            "C": 1.0,
+            "train_acc": 0.49022,
+            "val_acc": 0.4616
+          },
+          {
+            "C": 10.0,
+            "train_acc": 0.48978,
+            "val_acc": 0.4622
+          }
+        ],
+        "test_recon_mse": 0.004116,
+        "test_recon_psnr": 23.855,
+        "model_label": "Denoising AE (d=512, noisy input)"
+      }
+    }
+  }
+}

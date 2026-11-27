@@ -1,0 +1,166 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{\textbf{Inductive Bias, Memorisation, Representation Geometry, and Unsupervised Structure on CIFAR-10}}
+\author{Ayush Pundir \quad (Roll Number: M26CSE001) \\
+Machine Learning: Assignment 3 \quad|\quad Seed: \texttt{26001} \\
+Repository: \url{https://github.com/99Ayush99/ML-Assignmnt-3} \quad|\quad Final Commit: \texttt{658a292a}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate MLPs, CNNs, convolutional autoencoders, kernel SVMs, and unsupervised clustering on CIFAR-10 under a single deterministic stratified 45,000/5,000 train--validation split (seed 26001) and single-pass official test evaluation. Matching parameters ($\sim$392K) across four MLPs reveals that regularisation lifts test accuracy from 53.03\% to 55.85\%, residual depth adds +0.09\,pp, and spatial augmentation underfits (54.84\%), isolating absent spatial inductive bias as the core bottleneck. Under 40\% training label noise on a 1.71M-parameter MLP, useful structure peaks early (epoch 5, 43.87\% hidden-true-label agreement vs.\ 10.11\% noise memorisation) before memorisation overtakes at epoch 13 and reaches 87.27\%. A parameter-matched CNN (390.2K) beats the reused MLP by +24.66\,pp (80.51\% vs.\ 55.85\%), collapses to 46.85\% under pixel permutation while the MLP stays invariant (55.71\%), and retains 62.3\% of its spatial gain under 8$\times$8 patch shuffling (67.81\%). Across bottlenecks $d\in\{32,128,512\}$, validation MSE selects AE-512 (test MSE 0.00260); a label-free denoising AE improves fixed-CNN test accuracy under Gaussian noise ($\sigma=0.15$) from 24.20\% to 49.41\%, while frozen linear probes show partial decoupling between PSNR and class separability. Finally, on fixed 96-d CNN features (10k stratified subset), a validation-selected RBF SVM ($C=10$) reaches 80.25\% test accuracy, and unsupervised spherical\_kmeans ($K=10$, ARI=0.6226, NMI=0.6379) exposes clear supervised-vs-unsupervised disagreements.
+\end{abstract}
+
+\section{Common Setup and Component Reuse}
+All experiments use CIFAR-10~\cite{krizhevsky2009learning} with a single deterministic stratified split of 45,000 train (4,500/class) and 5,000 validation (500/class) images generated using seed \texttt{26001} from roll number \texttt{M26CSE001}. Normalization statistics are fitted strictly on the 45k training split. Reused components: \texttt{MLP-Reg} (Q1a $\rightarrow$ Q2a), Clean \texttt{CNN-Fair} (Q2a $\rightarrow$ Q3b fixed classifier \& Q4 frozen 96-d features), \texttt{AE-512} (Q3a $\rightarrow$ Q3b clean-AE baseline \& Q3c probe), and all Q3a/b encoders (Q3c linear probes).
+
+\section{Q1: MLP Limitations and Memorisation}
+\subsection{Controlled Comparison (~392K Params)}
+Table~\ref{tab:q1a} and Figure~\ref{fig:q1a} separate overfitting/conditioning (\texttt{MLP-Plain} vs.\ \texttt{MLP-Reg}), depth (\texttt{MLP-DeepRes}), and spatial translation sensitivity (\texttt{MLP-Reg-Aug}) under an identical 25-epoch AdamW~\cite{loshchilov2019decoupled} budget.
+\begin{table}[t]\centering\scriptsize
+\caption{Q1(a) controlled MLP comparison (~392K params).}\label{tab:q1a}
+\begin{tabular}{lcccccc}
+\toprule
+Model & Params & Ep & Final Tr & Best Val & Test Acc & Gap \\
+\midrule
+\textbf{MLP-Plain} & 391,940 & 15 & 83.17\% & 52.34\% & \textbf{53.03\%} & +31.1 pp \\
+\textbf{MLP-Reg} & 392,440 & 25 & 63.53\% & 56.50\% & \textbf{55.85\%} & +7.0 pp \\
+\textbf{MLP-DeepRes} & 391,714 & 22 & 63.30\% & 56.98\% & \textbf{55.94\%} & +6.8 pp \\
+\textbf{MLP-Reg-Aug} & 392,440 & 19 & 48.61\% & 55.06\% & \textbf{54.84\%} & -6.4 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig1_q1a_mlp_comparison.pdf}
+\caption{Q1(a) train/validation trajectories and official test accuracy vs.\ generalisation gap.}\label{fig:q1a}
+\end{figure*}
+
+\subsection{Structure Before Memorisation}
+On 40\% corrupted training labels with 1.71M-param \texttt{MLP-Mem}~\cite{zhang2017understanding,arpit2017closer}, clean validation peaks at epoch 5 (46.08\%, early-stopped test 45.81\%) with 43.87\% hidden-true-label agreement vs.\ 10.11\% corrupted-label memorisation. Memorisation crosses true agreement at epoch 13 and hits 87.27\% by epoch 50, dropping test accuracy to 33.98\% (Figure~\ref{fig:q1b}).
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_q1b_memorisation_trajectory.pdf}
+\caption{Q1(b) 50-epoch accuracy and loss trajectories under 40\% training label noise vs.\ 0\% control.}\label{fig:q1b}
+\end{figure*}
+
+\section{Q2: Fair CNN vs.\ MLP and Spatial Ablations}
+Matching parameters within 0.57\% (\texttt{CNN-Fair} 390,190 vs.\ reused Q1 \texttt{MLP-Reg} 392,440), Table~\ref{tab:q2} and Figures~\ref{fig:q2a}--\ref{fig:q2b} test clean, fixed pixel-permuted ($\pi_{1024}$), and fixed 8$\times$8 patch-shuffled ($\pi_{16}$) conditions~\cite{geirhos2019imagenet,guo2017calibration}.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Q2 official test accuracy, ECE, confidence (correct/error), and high-confidence error fraction across all three conditions.}\label{tab:q2}
+\begin{tabular}{llcccccc}
+\toprule
+Condition & Model & Params & Val Acc & Test Acc & ECE & Conf (C/E) & Err $\ge$ 0.80 \\
+\midrule
+Clean & \textbf{CNN-Fair} & 390,190 & 81.46\% & \textbf{80.51\%} & 0.124 & 96.1/79.8\% & 57.1\% \\
+Clean & \textbf{MLP-Reg} & 392,440 & 56.50\% & \textbf{55.85\%} & 0.028 & 66.8/48.3\% & 5.5\% \\
+8$\times$8 Patch & \textbf{CNN-Fair} & 390,190 & 67.30\% & \textbf{67.81\%} & 0.215 & 93.8/79.7\% & 57.0\% \\
+8$\times$8 Patch & \textbf{MLP-Reg} & 392,440 & 56.84\% & \textbf{56.02\%} & 0.027 & 67.1/47.9\% & 5.8\% \\
+Pixel Perm. & \textbf{CNN-Fair} & 390,190 & 46.78\% & \textbf{46.85\%} & 0.082 & 63.7/47.5\% & 6.7\% \\
+Pixel Perm. & \textbf{MLP-Reg} & 392,440 & 56.32\% & \textbf{55.71\%} & 0.024 & 66.4/47.6\% & 5.1\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_q2_spatial_experiments.pdf}
+\caption{Q2 spatial transformations, official test accuracy across conditions, and per-class CNN sensitivity.}\label{fig:q2a}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_q2_confidence_error_analysis.pdf}
+\caption{Q2(c) test reliability diagrams (15 bins) and confidence breakdown on correct vs.\ error cases.}\label{fig:q2b}
+\end{figure*}
+
+\section{Q3: Autoencoders, Denoising, and Frozen Probes}
+Table~\ref{tab:q3a} summarizes the bottleneck sweep ($d\in\{32,128,512\}$); validation MSE selects \texttt{AE-512} (test MSE 0.00260, PSNR 25.86\,dB). Under additive Gaussian noise ($\sigma=0.15$)~\cite{vincent2008extracting}, label-free \texttt{DAE-512} improves fixed Clean \texttt{CNN-Fair} test accuracy from 24.20\% (corrupted) and 47.41\% (reused Clean AE-512) to 49.41\% (vs.\ 80.51\% clean reference; Figures~\ref{fig:q3a}--\ref{fig:q3b}). Frozen linear probes (C tuned on val) yield 32.49\% (AE-32), 40.23\% (AE-128), 46.87\% (AE-512), 46.98\% (DAE-512 clean in), and 46.09\% (DAE-512 noisy in), showing incomplete agreement with pixel MSE.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Q3(a) autoencoder bottleneck sweep (validation selection $\star$).}\label{tab:q3a}
+\begin{tabular}{lcccccc}
+\toprule
+Model & $d$ & Comp. & Params & Val MSE & Val PSNR & Test MSE (dB) \\
+\midrule
+\textbf{AE-32} & 32 & 96$\times$ & 147,005 & 0.01391 & 18.57 & \textbf{0.01364} (18.65) \\
+\textbf{AE-128} & 128 & 24$\times$ & 148,163 & 0.00550 & 22.60 & \textbf{0.00539} (22.68) \\
+\textbf{AE-512$^\star$} & 512 & 6$\times$ & 152,795 & 0.00266 & 25.75 & \textbf{0.00260} (25.86) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig5_q3_autoencoder_reconstructions.pdf}
+\caption{Q3 qualitative reconstructions across bottlenecks and Gaussian denoising.}\label{fig:q3a}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig6_q3_denoising_and_probes.pdf}
+\caption{Q3(b) fixed-CNN denoising recovery and Q3(c) reconstruction PSNR vs.\ frozen linear-probe test accuracy.}\label{fig:q3b}
+\end{figure*}
+
+\section{Q4 (Bonus): SVMs and Unsupervised Clustering}
+Using frozen 96-d Clean \texttt{CNN-Fair} features and a pre-fixed 10,000-sample stratified training subset, Table~\ref{tab:q4a} and Figure~\ref{fig:q4a} sweep $C\in\{0.01,0.1,1,10,100\}$ across Linear, RBF, and Poly(deg=3) kernels~\cite{cortes1995support}. Validation selects \textbf{RBF ($C=10$)} (val 81.22\%, SV 10.1\%), yielding official test accuracy \textbf{80.25\%}. Figure~\ref{fig:q4b} inspects training SVs and closest test boundary points for the three hardest pairs (cat--dog, bird--cat, bird--deer). Unsupervised validation Silhouette selects \textbf{spherical\_kmeans ($K=10$)}, giving test ARI=0.6226~\cite{hubert1985comparing}, test NMI=0.6379~\cite{strehl2002cluster}, and contingency Table~\ref{tab:q4c} (Figure~\ref{fig:q4c}), with sharp SVM-vs-clustering disagreement on cat--dog (18.5\% co-clustering vs.\ 86.05\% SVM separation).
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Q4(a) complete $C\times$kernel SVM sweep (Tr\%, Val\%, SV\% on 10k train / 5k val).}\label{tab:q4a}
+\begin{tabular}{lccccccccc}
+\toprule
+$C$ & Lin Tr & Lin Val & Lin SV & RBF Tr & RBF Val & RBF SV & Poly Tr & Poly Val & Poly SV \\
+\midrule
+0.01 & 100.0 & 81.14\% & 8.7 & 100.0 & 81.16\% & 63.4 & 94.7 & 71.92\% & 62.5 \\
+0.1 & 100.0 & 81.10\% & 5.9 & 100.0 & 81.10\% & 23.6 & 99.9 & 79.18\% & 25.5 \\
+1 & 100.0 & 81.10\% & 5.9 & 100.0 & 81.14\% & 10.6 & 100.0 & 80.54\% & 8.3 \\
+10 & 100.0 & 81.10\% & 5.9 & 100.0 & \textbf{81.22\%$^\star$} & 10.1 & 100.0 & 81.10\% & 3.8 \\
+100 & 100.0 & 81.10\% & 5.9 & 100.0 & 81.22\% & 10.1 & 100.0 & 81.04\% & 3.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Q4(c) test cluster-to-class contingency table (spherical\_kmeans, $K=10$, ARI=0.6226, NMI=0.6379).}\label{tab:q4c}
+\begin{tabular}{lcccccccccccc}
+\toprule
+Clust. & airp & auto & bird & cat & deer & dog & frog & hors & ship & truc & Size & Purity \\
+\midrule
+C0 & 44 & 10 & 8 & 9 & 4 & 3 & 6 & 1 & 886 & 22 & 993 & 89.2\% \\
+C1 & 19 & 5 & 58 & 45 & 790 & 39 & 20 & 41 & 4 & 4 & 1025 & 77.1\% \\
+C2 & 14 & 8 & 21 & 35 & 46 & 29 & 8 & 826 & 3 & 11 & 1001 & 82.5\% \\
+C3 & 833 & 10 & 58 & 28 & 14 & 15 & 7 & 10 & 44 & 19 & 1038 & 80.2\% \\
+C4 & 31 & 3 & 714 & 60 & 45 & 35 & 30 & 26 & 9 & 10 & 963 & 74.1\% \\
+C5 & 9 & 5 & 46 & 145 & 24 & 729 & 20 & 45 & 0 & 4 & 1027 & 71.0\% \\
+C6 & 4 & 2 & 44 & 58 & 30 & 17 & 866 & 3 & 6 & 4 & 1034 & 83.8\% \\
+C7 & 13 & 3 & 44 & 600 & 44 & 121 & 37 & 40 & 7 & 5 & 914 & 65.6\% \\
+C8 & 23 & 52 & 4 & 12 & 1 & 10 & 3 & 5 & 18 & 875 & 1003 & 87.2\% \\
+C9 & 10 & 902 & 3 & 8 & 2 & 2 & 3 & 3 & 23 & 46 & 1002 & 90.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig7_q4a_svm_sweep.pdf}
+\caption{Q4(a) validation/train accuracy and support vector fraction vs.\ $C$ across kernels.}\label{fig:q4a}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig8_q4b_boundary_examples.pdf}
+\caption{Q4(b) training support vectors and near-boundary test images with exact OvO scores for top-3 difficult pairs.}\label{fig:q4b}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig9_q4c_clustering_vs_svm.pdf}
+\caption{Q4(c) test contingency heatmap and supervised SVM vs.\ unsupervised cluster purity/share comparison.}\label{fig:q4c}
+\end{figure*}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

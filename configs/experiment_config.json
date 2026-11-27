@@ -1,0 +1,58 @@
+{
+  "student_name": "Ayush Pundir",
+  "roll_number": "M26CSE001",
+  "seed": 26001,
+  "repo_url": "https://github.com/99Ayush99/ML-Assignmnt-3",
+  "dataset": {
+    "name": "CIFAR-10",
+    "n_train": 45000,
+    "n_val": 5000,
+    "n_test": 10000,
+    "num_classes": 10
+  },
+  "q1": {
+    "epochs_comparison": 25,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay_plain": 0.0,
+    "weight_decay_reg": 0.001,
+    "dropout": 0.25,
+    "memorisation": {
+      "epochs": 50,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "noise_fraction": 0.4
+    }
+  },
+  "q2": {
+    "epochs": 25,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "dropout": 0.25,
+    "conditions": ["clean", "pixel_permuted", "patch8_permuted"]
+  },
+  "q3": {
+    "epochs": 15,
+    "batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "bottleneck_channels": [2, 8, 32],
+    "corruption_type": "additive_gaussian",
+    "corruption_sigma": 0.15,
+    "linear_probe_C_grid": [0.001, 0.01, 0.1, 1.0, 10.0]
+  },
+  "q4": {
+    "representation_source": "CNN-Fair (Clean, Q2a) penultimate 96-d features",
+    "train_subset_size": 10000,
+    "svm_C_values": [0.01, 0.1, 1.0, 10.0, 100.0],
+    "svm_kernels": ["linear", "rbf", "poly"],
+    "poly_degree": 3,
+    "n_difficult_pairs": 3,
+    "n_sv_per_class": 4,
+    "n_boundary_test_per_pair": 6,
+    "clustering_methods": ["kmeans", "spherical_kmeans", "gmm_diag"],
+    "clustering_K_values": [6, 8, 10, 12, 14]
+  }
+}
